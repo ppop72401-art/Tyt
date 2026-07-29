@@ -1,0 +1,64 @@
+:root {
+    --primary: #2563eb;
+    --bg: #f3f4f6;
+    --text-main: #1f2937;
+    --border: #e5e7eb;
+    --danger: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajwal', sans-serif; }
+body { background: var(--bg); color: var(--text-main); height: 100vh; overflow: hidden; }
+
+.app-container { display: flex; height: 100vh; width: 100vw; }
+
+/* قسم الأزرار */
+.control-panel { flex: 1; padding: 20px; overflow-y: auto; position: relative; }
+.app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+.items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.item-btn { background: #fff; border: 2px solid var(--border); padding: 15px 5px; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.1s; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.item-btn:hover { border-color: var(--primary); background: #eff6ff; }
+.item-btn:active { transform: scale(0.95); }
+
+/* قسم الفاتورة (الشاشة) */
+.invoice-wrapper { width: 380px; background: #e2e8f0; padding: 20px; display: flex; flex-direction: column; border-right: 1px solid #cbd5e1; height: 100%; }
+.invoice-paper { width: 80mm; background: #fff; padding: 15px; margin: 0 auto 15px auto; flex-grow: 1; overflow-y: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 4px; }
+.invoice-header { text-align: center; margin-bottom: 15px; border-bottom: 1px dashed #000; padding-bottom: 10px; }
+.time-meta { font-size: 0.85rem; display: flex; flex-direction: column; margin-top: 5px; }
+
+/* الجدول */
+.invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+.invoice-table th { border-bottom: 1px solid #000; text-align: right; padding: 5px 0; }
+.invoice-table td { padding: 8px 0; border-bottom: 1px dotted #ccc; vertical-align: middle; }
+.text-center { text-align: center !important; }
+.amount-input { width: 80px; padding: 5px; border: 1px solid #94a3b8; border-radius: 4px; font-family: 'Tajwal'; font-weight: 700; text-align: center; font-size: 1rem; }
+.amount-input:focus { outline: 2px solid var(--primary); }
+
+.invoice-footer { border-top: 2px solid #000; padding-top: 10px; font-weight: 800; font-size: 1.3rem; display: flex; justify-content: space-between; }
+
+/* الأزرار الجانبية */
+.action-buttons { display: flex; flex-direction: column; gap: 10px; }
+.btn-primary, .btn-danger, .btn-icon { padding: 12px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; color: #fff; font-size: 1.1rem; }
+.btn-primary { background: var(--primary); }
+.btn-danger { background: var(--danger); }
+.btn-icon { background: var(--text-main); font-size: 0.9rem; padding: 8px 15px; width: auto; }
+.btn-remove { background: #fee2e2; color: #dc2626; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; }
+
+/* الإعدادات */
+.settings-panel { position: absolute; top: 0; right: -100%; width: 350px; height: 100%; background: #fff; transition: 0.3s; box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 10; display: flex; flex-direction: column; }
+.settings-panel.open { right: 0; }
+.settings-header { padding: 15px; background: #1f2937; color: #fff; display: flex; justify-content: space-between; }
+.settings-content { padding: 15px; overflow-y: auto; }
+.setting-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee; }
+
+/* === إعدادات طباعة 80mm القاطعة === */
+@media print {
+    body, html { background: #fff; width: 80mm; margin: 0; padding: 0; }
+    .no-print, .control-panel, .action-buttons { display: none !important; }
+    
+    .app-container { display: block; width: 80mm; }
+    .invoice-wrapper { width: 80mm; margin: 0; padding: 0; border: none; background: transparent; height: auto; }
+    .invoice-paper { width: 80mm; padding: 2mm; margin: 0; box-shadow: none; overflow: visible; height: auto; border-radius: 0; }
+    
+    .amount-input { border: none; background: transparent; width: auto; padding: 0; text-align: left; }
+    
+    @page { margin: 0; size: 80mm auto; }
+}
